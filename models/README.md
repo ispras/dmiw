@@ -1,8 +1,8 @@
 # Веса моделей
 
 Эта директория предназначена для весов и конфигураций моделей TrustMark, InvisMark
-и VideoSeal, используемых в DMIW. Файлы доступны в
-[публичной папке Nextcloud](https://nextcloud.ispras.ru/index.php/s/zM5xXfiz3GpSytF).
+и VideoSeal, используемых в DMIW. Общий ресурс для загрузки файлов —
+[публичная папка Nextcloud](https://nextcloud.ispras.ru/index.php/s/zM5xXfiz3GpSytF).
 
 Для автоматической загрузки используется скрипт
 [`scripts/download_models.py`](../scripts/download_models.py).
@@ -19,7 +19,7 @@
 python scripts/download_models.py --all
 ```
 
-Общий размер файлов составляет около **4,37 ГБ**. При необходимости можно скачать
+Общий размер файлов составляет около **4,60 ГБ**. При необходимости можно скачать
 только одну модель, например TrustMark P:
 
 ```bash
@@ -51,11 +51,13 @@ python scripts/download_models.py --list
 | `invismark` | `invismark` | `invismark` | 1233,91 |
 | `invismark-isp` | `invismark` | `isp` | 1233,91 |
 | `pixelseal` | `videoseal` | `pixelseal` | 1237,43 |
+| `videoseal-1.0` | `videoseal` | `videoseal_1.0` | 228,35 |
 | `videoseal-isp-128` | `videoseal` | `isp_128` | 533,22 |
 
 По умолчанию файлы сохраняются в поддиректории `models/trustmark/`,
-`models/invismark/` и `models/videoseal/`. Вместе с весами скачиваются необходимые
-YAML-конфигурации. Полный набор содержит восемь файлов весов и восемь конфигураций.
+`models/invismark/` и `models/videoseal/`. Вместе с весами скачиваются
+YAML-конфигурации. Полный набор содержит девять чекпойнтов и одиннадцать
+конфигураций.
 
 ## Проверка файлов
 

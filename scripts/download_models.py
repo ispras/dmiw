@@ -239,7 +239,7 @@ def main(argv: list[str] | None = None) -> int:
     selection.add_argument(
         "--all",
         action="store_true",
-        help="select all checkpoints (about 4.37 GB)",
+        help="select all checkpoints listed in the manifest",
     )
     parser.add_argument(
         "--list", action="store_true", help="list models without downloading"

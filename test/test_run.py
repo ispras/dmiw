@@ -80,7 +80,12 @@ def test_no_command_prints_help(invoke_cli):
 @pytest.mark.parametrize("command", ["embed", "extract"])
 @pytest.mark.parametrize(
     "algorithm,variant",
-    [("trustmark", "Q"), ("invismark", "isp"), ("videoseal", "isp_128")],
+    [
+        ("trustmark", "Q"),
+        ("invismark", "isp"),
+        ("videoseal", "isp_128"),
+        ("videoseal", "videoseal_1.0"),
+    ],
 )
 def test_cli_dispatches_validated_settings_and_outputs_json(
     command, algorithm, variant, invoke_cli, monkeypatch, tmp_path

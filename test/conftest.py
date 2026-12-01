@@ -20,6 +20,7 @@ MODEL_CASES = {
     "invismark": ("invismark", "invismark", 100),
     "invismark-isp": ("invismark", "isp", 100),
     "pixelseal": ("videoseal", "pixelseal", 256),
+    "videoseal-1.0": ("videoseal", "videoseal_1.0", 256),
     "videoseal-isp-128": ("videoseal", "isp_128", 128),
 }
 

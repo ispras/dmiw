@@ -20,6 +20,7 @@ CASES = [
     "invismark",
     "invismark-isp",
     "pixelseal",
+    "videoseal-1.0",
     "videoseal-isp-128",
 ]
 

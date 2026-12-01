@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
   "base_url": "https://nextcloud.ispras.ru/index.php/s/zM5xXfiz3GpSytF",
-  "description": "DMIW models from the public Nextcloud share. Checkpoint SHA-256 and byte lengths are from the original Git LFS pointers; YAML hashes are from the original project files.",
+  "description": "DMIW model files from the public Nextcloud share. Each file has an expected byte length and SHA-256.",
   "models": {
     "trustmark-p": {
       "algorithm": "trustmark",
@@ -131,6 +131,46 @@
           "asset": "pixelseal_attenuation.yaml",
           "size": 179,
           "sha256": "3b8d415dee0f0a13b4d69ce6ffd872b42563ceaa6243c47f233a4a2a24cb6140",
+          "kind": "config"
+        }
+      ]
+    },
+    "videoseal-1.0": {
+      "algorithm": "videoseal",
+      "variant": "videoseal_1.0",
+      "capacity_bits": 256,
+      "config_files": [
+        "videoseal/y_256b_img_embedder.yaml",
+        "videoseal/y_256b_img_extractor.yaml",
+        "videoseal/y_256b_img_attenuation.yaml"
+      ],
+      "files": [
+        {
+          "path": "videoseal/y_256b_img.pth",
+          "asset": "y_256b_img.pth",
+          "size": 228351471,
+          "sha256": "3d2ff2523d2a89e3532c6dfdcf693098799326e9b3e74c185e815e9baa8340a3",
+          "kind": "checkpoint"
+        },
+        {
+          "path": "videoseal/y_256b_img_embedder.yaml",
+          "asset": "y_256b_img_embedder.yaml",
+          "size": 329,
+          "sha256": "84c13d4207029a268c24d63aa14342db4dd128ad8498e71701a73d7e0828748a",
+          "kind": "config"
+        },
+        {
+          "path": "videoseal/y_256b_img_extractor.yaml",
+          "asset": "y_256b_img_extractor.yaml",
+          "size": 225,
+          "sha256": "be199da93194467313c53fcd1aad33e726e6d606ef3c5d4f06ce655e5613113b",
+          "kind": "config"
+        },
+        {
+          "path": "videoseal/y_256b_img_attenuation.yaml",
+          "asset": "y_256b_img_attenuation.yaml",
+          "size": 44,
+          "sha256": "ce1119295c1273a63695b6395812c96485335890afb9a3511a4af3bd00922fe6",
           "kind": "config"
         }
       ]

@@ -37,7 +37,7 @@
       <td>Модель, обученная в ИСП РАН на основе исходного кода Invismark.</td>
     </tr>
     <tr>
-      <td rowspan="2">Videoseal</td>
+      <td rowspan="3">Videoseal</td>
       <td>pixelseal</td>
       <td>64</td>
       <td>Оригинальный Pixelseal. Высокая незаметность и устойчивость.</td>
@@ -46,6 +46,11 @@
       <td>isp_128</td>
       <td>32</td>
       <td>Адаптация ИСП РАН на базе кода Videoseal. Меньшая емкость, более быстрое внедрение.</td>
+    </tr>
+    <tr>
+      <td>videoseal_1.0</td>
+      <td>64</td>
+      <td>VideoSeal 1.0 с официальными весами y_256b_img.pth для маркировки изображений.</td>
     </tr>
   </tbody>
 </table>
@@ -83,6 +88,16 @@ python scripts/download_models.py --all
 ```
 
 Более подробно загрузка моделей описана в `models/README.md`.
+
+Для работы с VideoSeal 1.0 выберите `videoseal --model videoseal_1.0`
+при встраивании и извлечении.
+
+```bash
+python scripts/download_models.py --model videoseal-1.0
+dmiw embed -i input.png -o marked.png -k deadbeaf \
+  videoseal --model videoseal_1.0
+dmiw extract -i marked.png -k deadbeaf videoseal --model videoseal_1.0
+```
 
 ## Запуск
 

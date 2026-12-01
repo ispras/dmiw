@@ -18,6 +18,7 @@ from dmiw.settings import WatermarkSettings
         ("invismark", "invismark", 100),
         ("invismark", "isp", 100),
         ("videoseal", "pixelseal", 256),
+        ("videoseal", "videoseal_1.0", 256),
         ("videoseal", "isp_128", 128),
     ],
 )

@@ -9,6 +9,11 @@ from .cfg import setup_model_from_checkpoint
 DEFAULT_MODEL_PATH = (
     Path(__file__).parent.parent.parent.parent.parent / "models" / "videoseal"
 )
+MODEL_FILES = {
+    "isp_128": "isp_trained_128.pth",
+    "pixelseal": "pixelseal.pth",
+    "videoseal_1.0": "y_256b_img.pth",
+}
 
 
 class VideoSealSettings(BaseAlgorithmSettings):
@@ -17,7 +22,7 @@ class VideoSealSettings(BaseAlgorithmSettings):
         description="Путь к директории с весами моделей метода Videoseal",
     )
     algorithm_name: Literal["videoseal"] = "videoseal"
-    model: Literal["pixelseal", "isp_128"] = Field(
+    model: Literal["pixelseal", "isp_128", "videoseal_1.0"] = Field(
         "isp_128", description="Тип модели алгоритма Videoseal"
     )
 
@@ -38,10 +43,7 @@ class VideoSeal(BaseAlgorithm):
         self.interpolation_before = interpolation_before
         self.interpolation_after = interpolation_after
 
-        if model == "isp_128":
-            model_file = "isp_trained_128.pth"
-        elif model == "pixelseal":
-            model_file = "pixelseal.pth"
+        model_file = MODEL_FILES[model]
         self.model = setup_model_from_checkpoint(
             str((model_folder / model_file).resolve())
         )

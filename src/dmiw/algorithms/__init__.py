@@ -40,7 +40,7 @@ def settings2capacity(settings: BaseAlgorithmSettings):
         return 100
     elif settings.algorithm_name == "videoseal":
         settings: VideoSealSettings
-        if settings.model == "pixelseal":
+        if settings.model in ("pixelseal", "videoseal_1.0"):
             return 256
         elif settings.model == "isp_128":
             return 128
