@@ -5,6 +5,7 @@ from ..base import BaseAlgorithm, BaseAlgorithmSettings
 from typing import Literal
 from pathlib import Path
 from dmiw.utils import (
+    TorchImg,
     resize_torch_img,
     overlay_difference,
     normalize_image,
@@ -86,12 +87,25 @@ class InvisMark(BaseAlgorithm):
         )
         return res
 
-    def extract(self, image):
+    def extract(self, image: torch.Tensor) -> torch.Tensor:
+        probabilities = self._decode(image)
+        return probabilities.round().to(device="cpu", dtype=torch.float64)
+
+    def extract_scores(self, image: torch.Tensor) -> torch.Tensor:
+        logits = self._decode(image, return_logits=True)
+        return logits.detach().squeeze(0).to(device="cpu", dtype=torch.float32)
+
+    def _decode(
+        self,
+        image: torch.Tensor,
+        *,
+        return_logits: bool = False,
+    ) -> torch.Tensor:
         resized_img = resize_torch_img(
-            image, self.config.image_shape, mode=self.interpolation_before
+            TorchImg(image),
+            self.config.image_shape,
+            mode=self.interpolation_before,
         )
         trans_img = normalize_image(resized_img).to(self.device)
         with torch.no_grad():
-            dec = self.decoder(trans_img)
-        extracted = torch.round(dec).type(torch.float64)
-        return extracted.cpu()
+            return self.decoder(trans_img, return_logits=return_logits)

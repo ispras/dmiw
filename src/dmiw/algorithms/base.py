@@ -39,3 +39,11 @@ class BaseAlgorithm(ABC):
     def extract(self, image: torch.Tensor) -> torch.Tensor:
         """Извлечение ЦВЗ из изображения."""
         pass
+
+    def extract_scores(self, image: torch.Tensor) -> torch.Tensor:
+        """Вернуть логиты сообщения из RGB-тензора (3, H, W) в [0, 1].
+
+        Результат — одномерный тензор float32 на CPU, по одному логиту на бит
+        в порядке извлечения. Положительные оценки соответствуют биту 1.
+        """
+        raise NotImplementedError

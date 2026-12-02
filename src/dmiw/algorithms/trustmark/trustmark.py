@@ -6,6 +6,7 @@ from pathlib import Path
 from omegaconf import OmegaConf
 import importlib
 from dmiw.utils import (
+    TorchImg,
     resize_torch_img,
     overlay_difference,
     normalize_image,
@@ -140,16 +141,19 @@ class TrustMark(BaseAlgorithm):
             resize_mode=self.interpolation_after,
         ).cpu()
 
-    def extract(self, image):
-        image = image.to(self.device)
+    def extract(self, image: torch.Tensor) -> torch.Tensor:
+        bits = self.extract_scores(image) > 0
+        return bits.unsqueeze(0).to(torch.float32)
+
+    def extract_scores(self, image: torch.Tensor) -> torch.Tensor:
         stego = resize_torch_img(
-            image, [self.model_resolution_dec, self.model_resolution_dec]
+            TorchImg(image.to(self.device)),
+            [self.model_resolution_dec, self.model_resolution_dec],
         )
         stego_norm = normalize_image(stego)
         with torch.no_grad():
-            return (self.decoder.decoder(stego_norm).detach().cpu() > 0).to(
-                torch.float32
-            )
+            logits = self.decoder.decoder(stego_norm)
+        return logits.detach().squeeze(0).to(device="cpu", dtype=torch.float32)
 
     def instantiate_from_config(self, config):
         if not "target" in config:

@@ -252,10 +252,17 @@ class Extractor(nn.Module):
 
         self.main = nn.Sequential(self.extractor, nn.Sigmoid())
 
-    def forward(self, image: torch.Tensor):
+    def forward(
+        self,
+        image: torch.Tensor,
+        *,
+        return_logits: bool = False,
+    ) -> torch.Tensor:
         if (
             image.shape[-1] != self.config.image_shape[-1]
             or image.shape[-2] != self.config.image_shape[-2]
         ):
             image = transforms.Resize(self.config.image_shape)(image)
+        if return_logits:
+            return self.extractor(image)
         return self.main(image)

@@ -109,8 +109,15 @@ def test_model_png_round_trip(
         decoded_image = load_image(str(output))
         with torch.inference_mode():
             extracted = model.extract(decoded_image).flatten()
+            scores = model.extract_scores(decoded_image)
         assert extracted.numel() == capacity
         assert torch.all((extracted == 0) | (extracted == 1))
+        assert scores.shape == (capacity,)
+        assert scores.dtype == torch.float32
+        assert scores.device.type == "cpu"
+        assert torch.isfinite(scores).all()
+        assert (scores != scores.round()).any()
+        assert torch.equal(scores > 0, extracted.bool())
         ber = (extracted != key).float().mean().item()
         record_property("model", case_name)
         record_property("ber", ber)

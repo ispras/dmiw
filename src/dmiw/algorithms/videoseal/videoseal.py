@@ -3,7 +3,7 @@ from pydantic import Field
 from ..base import BaseAlgorithm, BaseAlgorithmSettings
 from typing import Literal
 from pathlib import Path
-from dmiw.utils import resize_torch_img, overlay_difference
+from dmiw.utils import TorchImg, resize_torch_img, overlay_difference
 from .cfg import setup_model_from_checkpoint
 
 DEFAULT_MODEL_PATH = (
@@ -79,16 +79,17 @@ class VideoSeal(BaseAlgorithm):
             resize_mode=self.interpolation_after,
         ).cpu()
 
-    def extract(self, image):
+    def extract(self, image: torch.Tensor) -> torch.Tensor:
+        return (self.extract_scores(image) > 0).to(torch.float32)
+
+    def extract_scores(self, image: torch.Tensor) -> torch.Tensor:
         stego = resize_torch_img(
-            image,
+            TorchImg(image),
             [self.model.img_size, self.model.img_size],
             mode=self.interpolation_before,
         )
         stego_norm = stego.unsqueeze(0).to(self.device)
         with torch.no_grad():
-            return (
-                (self.model.detector(stego_norm).detach().cpu() > 0)
-                .squeeze(0)[1:]
-                .to(torch.float32)
-            )
+            logits = self.model.detector(stego_norm)
+        # The detector's first output is the watermark mask.
+        return logits.detach()[0, 1:].to(device="cpu", dtype=torch.float32)
