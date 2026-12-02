@@ -5,6 +5,7 @@ from typing import Literal
 from pathlib import Path
 from omegaconf import OmegaConf
 import importlib
+from dmiw.model_paths import models_root
 from dmiw.utils import (
     TorchImg,
     resize_torch_img,
@@ -13,14 +14,10 @@ from dmiw.utils import (
     denormalize_image,
 )
 
-DEFAULT_MODEL_PATH = (
-    Path(__file__).parent.parent.parent.parent.parent / "models" / "trustmark"
-)
-
 
 class TrustMarkSettings(BaseAlgorithmSettings):
     model_folder: Path = Field(
-        DEFAULT_MODEL_PATH,
+        default_factory=lambda: models_root() / "trustmark",
         description="Путь к директории с весами моделей метода Trustmark",
     )
     algorithm_name: Literal["trustmark"] = "trustmark"

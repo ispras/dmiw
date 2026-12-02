@@ -3,12 +3,10 @@ from pydantic import Field
 from ..base import BaseAlgorithm, BaseAlgorithmSettings
 from typing import Literal
 from pathlib import Path
+from dmiw.model_paths import models_root
 from dmiw.utils import TorchImg, resize_torch_img, overlay_difference
 from .cfg import setup_model_from_checkpoint
 
-DEFAULT_MODEL_PATH = (
-    Path(__file__).parent.parent.parent.parent.parent / "models" / "videoseal"
-)
 MODEL_FILES = {
     "isp_128": "isp_trained_128.pth",
     "pixelseal": "pixelseal.pth",
@@ -18,7 +16,7 @@ MODEL_FILES = {
 
 class VideoSealSettings(BaseAlgorithmSettings):
     model_folder: Path = Field(
-        DEFAULT_MODEL_PATH,
+        default_factory=lambda: models_root() / "videoseal",
         description="Путь к директории с весами моделей метода Videoseal",
     )
     algorithm_name: Literal["videoseal"] = "videoseal"

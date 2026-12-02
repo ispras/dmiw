@@ -2,11 +2,43 @@
   "schema_version": 1,
   "base_url": "https://nextcloud.ispras.ru/index.php/s/zM5xXfiz3GpSytF",
   "description": "DMIW model files from the public Nextcloud share. Each file has an expected byte length and SHA-256.",
+  "licenses": {
+    "adobe-trustmark": {
+      "path": "videoseal/LICENSE-ADOBE.txt",
+      "asset": "LICENSE-ADOBE.txt",
+      "size": 1217,
+      "sha256": "aff55a76cf781af2c69db149cd1e84ab1926b93b7b5711219d2d023e12451c12",
+      "spdx_id": "MIT"
+    },
+    "microsoft-invismark": {
+      "path": "videoseal/LICENSE-MICROSOFT.txt",
+      "asset": "LICENSE-MICROSOFT.txt",
+      "size": 1140,
+      "sha256": "d9a1b1e30d633d5732ea18e3cba9538d293ebc53e1a9e4e96ab739e0c5c4f1cb",
+      "spdx_id": "MIT",
+      "note": "The Microsoft MIT license is assumed to apply to the original InvisMark checkpoint."
+    },
+    "meta-videoseal": {
+      "path": "videoseal/LICENSE-META.txt",
+      "asset": "LICENSE-META.txt",
+      "size": 1087,
+      "sha256": "cf9b17822d1fcd4ff32ccbe14183386fb3adf6f2ff92dc184130823f7fc28173",
+      "spdx_id": "MIT"
+    },
+    "isp-ras": {
+      "path": "videoseal/LICENSE-ISP-RAS.txt",
+      "asset": "LICENSE-ISP-RAS.txt",
+      "size": 11383,
+      "sha256": "0a9de9fa81dd1f1e800cfcfba5e33e6fc2e5f40d69744baa720f3e0a17cb071e",
+      "spdx_id": "Apache-2.0"
+    }
+  },
   "models": {
     "trustmark-p": {
       "algorithm": "trustmark",
       "variant": "P",
       "capacity_bits": 100,
+      "license": "adobe-trustmark",
       "config_files": [
         "trustmark/trustmark_P.yaml"
       ],
@@ -38,6 +70,7 @@
       "algorithm": "trustmark",
       "variant": "Q",
       "capacity_bits": 100,
+      "license": "adobe-trustmark",
       "config_files": [
         "trustmark/trustmark_Q.yaml"
       ],
@@ -69,6 +102,7 @@
       "algorithm": "invismark",
       "variant": "invismark",
       "capacity_bits": 100,
+      "license": "microsoft-invismark",
       "config_files": [],
       "files": [
         {
@@ -84,6 +118,7 @@
       "algorithm": "invismark",
       "variant": "isp",
       "capacity_bits": 100,
+      "license": "isp-ras",
       "config_files": [],
       "files": [
         {
@@ -99,6 +134,7 @@
       "algorithm": "videoseal",
       "variant": "pixelseal",
       "capacity_bits": 256,
+      "license": "meta-videoseal",
       "config_files": [
         "videoseal/pixelseal_embedder.yaml",
         "videoseal/pixelseal_extractor.yaml",
@@ -139,6 +175,7 @@
       "algorithm": "videoseal",
       "variant": "videoseal_1.0",
       "capacity_bits": 256,
+      "license": "meta-videoseal",
       "config_files": [
         "videoseal/y_256b_img_embedder.yaml",
         "videoseal/y_256b_img_extractor.yaml",
@@ -179,6 +216,7 @@
       "algorithm": "videoseal",
       "variant": "isp_128",
       "capacity_bits": 128,
+      "license": "isp-ras",
       "config_files": [
         "videoseal/isp_trained_128_embedder.yaml",
         "videoseal/isp_trained_128_extractor.yaml",

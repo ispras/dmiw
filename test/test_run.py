@@ -136,6 +136,21 @@ def test_cli_dispatches_validated_settings_and_outputs_json(
     assert payload == {"value": 0.123, "count": 100}
 
 
+@pytest.mark.parametrize("algorithm", ["trustmark", "invismark", "videoseal"])
+def test_cli_uses_model_root_environment_by_default(
+    algorithm, invoke_cli, monkeypatch, tmp_path
+):
+    models = tmp_path / "weights"
+    monkeypatch.setenv("DMIW_MODELS_ROOT", str(models))
+
+    def extract_task(**kwargs):
+        assert kwargs["settings"].algorithm.model_folder == models / algorithm
+        return {}
+
+    monkeypatch.setattr(cli, "extract_task", extract_task)
+    assert invoke_cli("extract", "-i", "input.png", algorithm).code == 0
+
+
 @pytest.mark.parametrize(
     "arguments,expected", [(("--help",), 0), (("bad-command",), 2)]
 )

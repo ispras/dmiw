@@ -2,13 +2,13 @@
 
 import gc
 import hashlib
-import json
 import math
 
 import pytest
 import torch
 
 from dmiw.algorithms import get_algorithm, settings2capacity
+from dmiw.download_models import load_manifest
 from dmiw.settings import WatermarkSettings
 from dmiw.tasks import load_image, save_image
 
@@ -65,19 +65,14 @@ def make_test_image():
 
 
 @pytest.mark.parametrize("case_name", CASES)
-def test_model_png_round_trip(
-    case_name, request, project_root, tmp_path, record_property
-):
+def test_model_png_round_trip(case_name, request, tmp_path, record_property):
     selected = request.config.getoption("model_case")
     if selected and case_name not in selected:
         pytest.skip("model variant not selected")
     maximum_ber = request.config.getoption("max_ber")
     if not math.isfinite(maximum_ber) or not 0 <= maximum_ber < 0.5:
         raise pytest.UsageError("--max-ber must be finite and in [0, 0.5)")
-    manifest = json.loads(
-        (project_root / "models" / "weights.json").read_text(encoding="utf-8")
-    )
-    case = manifest["models"][case_name]
+    case = load_manifest()["models"][case_name]
     model_root = request.config.getoption("models_root").resolve()
     require_verified_files(case, model_root, bool(selected))
     algorithm = case["algorithm"]

@@ -81,12 +81,12 @@ def add_pydantic_model_to_parser(parser, model_class):
             kwargs["action"] = "store_true"
 
         # Обработка значений по умолчанию
-        if not field_info.is_required():
-            # Если поле не обязательное, берем дефолт
-            if field_info.default is not PydanticUndefined:
-                kwargs["default"] = field_info.default
-        else:
+        if field_info.is_required():
             kwargs["required"] = True
+        elif field_info.default_factory is not None:
+            kwargs["default"] = argparse.SUPPRESS
+        elif field_info.default is not PydanticUndefined:
+            kwargs["default"] = field_info.default
 
         parser.add_argument(arg_name, **kwargs)
 

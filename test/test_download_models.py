@@ -3,7 +3,6 @@
 import contextlib
 import hashlib
 from http.client import IncompleteRead
-import importlib.util
 import io
 import json
 import tempfile
@@ -11,10 +10,7 @@ import unittest
 from pathlib import Path
 from unittest.mock import patch
 
-SCRIPT = Path(__file__).resolve().parents[1] / "scripts" / "download_models.py"
-spec = importlib.util.spec_from_file_location("download_models", SCRIPT)
-dl = importlib.util.module_from_spec(spec)
-spec.loader.exec_module(dl)
+from dmiw import download_models as dl
 
 
 class Response(io.BytesIO):
@@ -99,6 +95,47 @@ class DownloaderTests(unittest.TestCase):
             side_effect=AssertionError("Network must not be used"),
         ):
             self.assertEqual(self.run_cli("--model", "test"), 0)
+
+    def test_selected_models_download_and_verify_a_shared_license_once(self):
+        license_text = b"Example model license\n"
+        self.data["licenses"] = {
+            "shared": {
+                "path": "trustmark/LICENSE.txt",
+                "asset": "LICENSE.txt",
+                "size": len(license_text),
+                "sha256": hashlib.sha256(license_text).hexdigest(),
+            }
+        }
+        models = self.data["models"]
+        models["test"]["license"] = "shared"
+        models["second"] = {
+            "license": "shared",
+            "files": [
+                dict(
+                    self.item,
+                    path="trustmark/encoder_Q.ckpt",
+                    asset="encoder_Q.ckpt",
+                )
+            ],
+        }
+        self.write_manifest()
+
+        with patch.object(
+            dl,
+            "urlopen",
+            side_effect=[
+                Response(self.payload),
+                Response(self.payload),
+                Response(license_text),
+            ],
+        ) as network:
+            self.assertEqual(self.run_cli("--all"), 0)
+        self.assertEqual(network.call_count, 3)
+        license_file = self.root / "trustmark/LICENSE.txt"
+        self.assertEqual(license_file.read_bytes(), license_text)
+        self.assertEqual(self.run_cli("--verify"), 0)
+        license_file.write_bytes(b"!" * len(license_text))
+        self.assertEqual(self.run_cli("--verify"), 1)
 
     def test_bad_sha_does_not_replace_existing_file(self):
         self.target.parent.mkdir()
@@ -188,6 +225,21 @@ class DownloaderTests(unittest.TestCase):
             side_effect=AssertionError("No downloads in list mode"),
         ):
             self.assertEqual(self.run_cli("--list"), 0)
+
+    def test_default_manifest_is_available_as_a_package_resource(self):
+        output = io.StringIO()
+        with contextlib.redirect_stdout(output):
+            self.assertEqual(dl.main(["--list"]), 0)
+        self.assertIn("videoseal-1.0", output.getvalue())
+
+    def test_model_root_environment_sets_the_default_destination(self):
+        args = ["--manifest", str(self.manifest), "--model", "test"]
+        with (
+            patch.dict("os.environ", {"DMIW_MODELS_ROOT": str(self.root)}),
+            patch.object(dl, "urlopen", return_value=Response(self.payload)),
+        ):
+            self.assertEqual(dl.main(args), 0)
+        self.assertEqual(self.target.read_bytes(), self.payload)
 
     def test_missing_url_fails_before_creating_model_directories(self):
         self.data["base_url"] = None

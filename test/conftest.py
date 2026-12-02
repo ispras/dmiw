@@ -26,6 +26,8 @@ MODEL_CASES = {
 
 
 def pytest_addoption(parser):
+    from dmiw.model_paths import models_root
+
     group = parser.getgroup("dmiw models")
     group.addoption(
         "--run-models",
@@ -36,8 +38,8 @@ def pytest_addoption(parser):
     group.addoption(
         "--models-root",
         type=Path,
-        default=PROJECT_ROOT / "models",
-        help="directory containing trustmark/, invismark/ and videoseal/",
+        default=models_root(),
+        help="override the model directory used by DMIW",
     )
     group.addoption(
         "--model-case",
@@ -61,11 +63,6 @@ def pytest_collection_modifyitems(config, items):
     for item in items:
         if "integration" in item.keywords:
             item.add_marker(skip)
-
-
-@pytest.fixture(scope="session")
-def project_root():
-    return PROJECT_ROOT
 
 
 @pytest.fixture(scope="session", autouse=True)

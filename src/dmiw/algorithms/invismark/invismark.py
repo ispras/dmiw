@@ -4,6 +4,7 @@ from pydantic import Field
 from ..base import BaseAlgorithm, BaseAlgorithmSettings
 from typing import Literal
 from pathlib import Path
+from dmiw.model_paths import models_root
 from dmiw.utils import (
     TorchImg,
     resize_torch_img,
@@ -13,14 +14,10 @@ from dmiw.utils import (
 )
 from .model import Encoder, Extractor
 
-DEFAULT_MODEL_PATH = (
-    Path(__file__).parent.parent.parent.parent.parent / "models" / "invismark"
-)
-
 
 class InvisMarkSettings(BaseAlgorithmSettings):
     model_folder: Path = Field(
-        DEFAULT_MODEL_PATH,
+        default_factory=lambda: models_root() / "invismark",
         description="Путь к директории с весами моделей метода Invismark",
     )
     algorithm_name: Literal["invismark"] = "invismark"

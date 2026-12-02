@@ -84,7 +84,7 @@ pip install -e .
 Загрузка весов моделей:
 
 ```
-python scripts/download_models.py --all
+dmiw-download-models --all
 ```
 
 Более подробно загрузка моделей описана в `models/README.md`.
@@ -93,7 +93,7 @@ python scripts/download_models.py --all
 при встраивании и извлечении.
 
 ```bash
-python scripts/download_models.py --model videoseal-1.0
+dmiw-download-models --model videoseal-1.0
 dmiw embed -i input.png -o marked.png -k deadbeaf \
   videoseal --model videoseal_1.0
 dmiw extract -i marked.png -k deadbeaf videoseal --model videoseal_1.0
