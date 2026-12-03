@@ -176,7 +176,6 @@ def main():
     extract_parser.add_argument(
         "-k",
         "--key",
-        default="deadbeaf",
         type=str,
         help="Оригинальный ключ ЦВЗ в формате hex строки для подсчета метрик",
     )

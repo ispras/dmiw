@@ -4,7 +4,7 @@ import json
 
 import pytest
 
-from dmiw import __main__ as cli
+from dmiw import __main__ as cli, tasks
 
 
 @pytest.mark.parametrize(
@@ -134,6 +134,22 @@ def test_cli_dispatches_validated_settings_and_outputs_json(
     assert settings.model_folder == model_dir
     payload = json.loads(result.stdout[result.stdout.index("{") :])
     assert payload == {"value": 0.123, "count": 100}
+
+
+def test_extract_without_key_returns_message_and_timings(
+    invoke_cli, tmp_path, input_png, settings, fake_algorithm
+):
+    marked = tmp_path / "marked.png"
+    tasks.embed_task(str(input_png), "a5", str(marked), settings)
+
+    result = invoke_cli("extract", "-i", marked, "trustmark")
+
+    assert result.code == 0
+    assert not result.stderr
+    payload = json.loads(result.stdout[result.stdout.index("{") :])
+    assert payload.pop("Время инициализации") >= 0
+    assert payload.pop("Время извлечения") >= 0
+    assert payload == {"Извлеченное сообщение  ": "0" * 23 + "a5"}
 
 
 @pytest.mark.parametrize("algorithm", ["trustmark", "invismark", "videoseal"])

@@ -135,27 +135,31 @@ def embed_task(
 
 
 def extract_task(
-    image_path: str, key_hex: str, settings: WatermarkSettings
+    image_path: str, key_hex: str | None, settings: WatermarkSettings
 ) -> dict:
-    """Таска извлечения ЦВЗ и подсчета метрик."""
+    """Извлечь ЦВЗ и сравнить сообщения, если передан исходный ключ."""
     image = load_image(path=image_path)
-    key_length = settings2capacity(settings.algorithm)
-    # Передаем ограничение из настроек алгоритма
-    original_key = hex_str_to_tensor(key_hex, max_key_length_bits=key_length)
+    original_key = None
+    if key_hex is not None:
+        key_length = settings2capacity(settings.algorithm)
+        original_key = hex_str_to_tensor(
+            key_hex, max_key_length_bits=key_length
+        )
 
     s_time = perf_counter()
     algo = get_algorithm(settings.algorithm)
     init_time = perf_counter() - s_time
 
-    # Извлекаем ровно столько бит, сколько было внедрено
     s_time = perf_counter()
     extracted_key = algo.extract(image)
     extract_time = perf_counter() - s_time
-    metrics = {
-        "Сообщение для сравнения": tensor_to_hex_str(original_key),
-        "Извлеченное сообщение  ": tensor_to_hex_str(extracted_key),
-    }
-    metrics.update(calculate_metrics(original_key, extracted_key))
+    metrics = {"Извлеченное сообщение  ": tensor_to_hex_str(extracted_key)}
+    if original_key is not None:
+        metrics = {
+            "Сообщение для сравнения": tensor_to_hex_str(original_key),
+            **metrics,
+            **calculate_metrics(original_key, extracted_key),
+        }
     metrics.update(
         {
             "Время инициализации": init_time,
